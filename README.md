@@ -19,7 +19,7 @@ The documents in the pictures are invented. The answers are real ones, written b
 
 ## Try it
 
-Needs [Node.js 26](https://nodejs.org), about 4 GB of free space and 8 GB of memory. A graphics card with 6 GB makes it fast. Without one it works too, but slowly.
+Needs [Node.js 26](https://nodejs.org), about 4 GB of free space and 8 GB of memory. I use and test it with an RTX 5060 (8 GB). Without a graphics card it falls back to the processor, which I have not tested and which will be slow.
 
 ```
 git clone https://github.com/damsarachethiyaa-dev/pagewise.git
