@@ -1,6 +1,6 @@
 {
   "name": "pagewise",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ask your documents questions. Runs on your own computer and shows the page behind every answer.",
   "private": true,
   "type": "module",
@@ -18,8 +18,7 @@
     "measure": "node tests/measure.ts"
   },
   "dependencies": {
-    "@fontsource-variable/instrument-sans": "^6.0.0",
-    "@fontsource-variable/literata": "^6.0.2",
+    "@fontsource-variable/figtree": "^6.0.0",
     "lucide-react": "^1.96.0",
     "mammoth": "^1.13.1",
     "node-llama-cpp": "^3.22.5",

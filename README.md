@@ -85,4 +85,4 @@ The models are [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF) for writing
 
 ## Licence
 
-[MIT](LICENSE). Made by Chethiya Rathnasekara. Typefaces: [Literata](https://github.com/googlefonts/literata) and [Instrument Sans](https://github.com/Instrument/instrument-sans) (SIL Open Font License).
+[MIT](LICENSE). Made by Chethiya Rathnasekara. Typeface: [Figtree](https://github.com/erikdkennedy/figtree) (SIL Open Font License).

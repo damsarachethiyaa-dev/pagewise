@@ -1,5 +1,4 @@
-import "@fontsource-variable/instrument-sans/index.css";
-import "@fontsource-variable/literata/index.css";
+import "@fontsource-variable/figtree/index.css";
 import "./style.css";
 import { ArrowUp, Check, Copy, FileText, Menu, Plus, Square, Trash2, Upload, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type DragEvent } from "react";
