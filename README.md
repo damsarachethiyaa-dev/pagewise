@@ -70,6 +70,7 @@ The models are [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF) for writing
 ## Limits
 
 - It cannot read scans, because they are pictures without text.
+- Facts inside PDF tables are harder for it than normal text, and it gets them wrong more often.
 - It cannot see charts and images inside documents.
 - It answers from ten passages at a time. For "list every..." questions over a long document it will miss some.
 - It is made for one person on one computer.

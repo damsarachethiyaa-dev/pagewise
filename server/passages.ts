@@ -74,12 +74,21 @@ const SMALL = new Set("the a an and or of to in on at is are was were be by for 
 export const words = (text: string) => (tidy(text).toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:[.,]\d+)*/gu) ?? []).filter((word) => !SMALL.has(word));
 const stem = (word: string) => (/\d/.test(word) ? word : word.replace(/(?:ing|ed|es|s|ly)$/, ""));
 
+/** Sentences, but a table without full stops would be one endless sentence. There it is one to five lines in a row instead. */
+function candidates(text: string): [number, number][] {
+  return sentences(text).flatMap(([start, end]): [number, number][] => {
+    const lines = [...text.slice(start, end).matchAll(/[^\n]+/g)].map((line): [number, number] => [start + line.index, start + line.index + line[0].length]);
+    if (end - start < 240 || lines.length < 4) return [[start, end]];
+    return lines.flatMap((_, i) => [1, 2, 3, 4, 5].flatMap((count): [number, number][] => (lines[i + count - 1] ? [[lines[i]![0], lines[i + count - 1]![1]]] : [])));
+  });
+}
+
 /** The sentence of a passage that says most of what the answer says, if any does. Numbers count more than words. */
 export function bestSentence(page: string, start: number, end: number, claim: string): [number, number] | undefined {
   const wanted = new Set(words(claim).map(stem));
   let best: [number, number] | undefined;
   let top = 0;
-  for (const [from, to] of sentences(page.slice(start, end))) {
+  for (const [from, to] of candidates(page.slice(start, end))) {
     const has = new Set(words(page.slice(start + from, start + to)).map(stem));
     let score = 0;
     for (const word of has) if (wanted.has(word)) score += /\d/.test(word) ? 3 : 1;

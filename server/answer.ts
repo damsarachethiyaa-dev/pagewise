@@ -20,7 +20,8 @@ const numbered = (passages: Found[]) => passages.map((one, i) => `[${i + 1}] (${
 
 /** Reads "[2]", "[1, 3]" and "[1][3]", and throws away numbers of passages that do not exist. */
 export function checkMarks(text: string, count: number): string {
-  return text.replace(/\s*[[【]((?:\s*\d+\s*[,;]?)+)[\]】]/g, (_, list: string) => {
+  // "as stated in [2]" says nothing once the mark is a button.
+  return text.replace(/,?\s+(?:as\s+)?(?:stated|mentioned|described|noted|shown|specified|listed)\s+in(?:\s+passage)?(?=\s*[[【]\d)/gi, "").replace(/\s*[[【]((?:\s*\d+\s*[,;]?)+)[\]】]/g, (_, list: string) => {
     const good = [...new Set(list.match(/\d+/g)!.map(Number))].filter((n) => n >= 1 && n <= count);
     return good.map((n) => ` [${n}]`).join("");
   }).replace(/((?: \[\d+\])+)([.,;:!?])/g, "$2$1").trim();

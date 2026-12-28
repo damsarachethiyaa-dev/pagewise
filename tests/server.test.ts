@@ -66,6 +66,13 @@ describe("passages", () => {
 
   it("join words that were split at the end of a line", () => assert.equal(tidy("the agree-\nment of 2-\n3 people"), "the agreement of 2- 3 people"));
 
+  it("find the row of a table, not the whole table", () => {
+    const text = "Component Decision Why\nWindows Defender Keep Without antivirus it is unsafe\nPrint Spooler Keep, manual start Only runs when you print\nMetric Stock Windows 11 CleanOS target\nIdle RAM after boot\n(GB)\n4-5 1.5-2.5 Task Manager after login, average of three boots\nBackground\nprocesses at idle\n150 under 80 processes counted\nInstall size on disk about 25 under 15 after first boot";
+    const [from, to] = bestSentence(text, 0, text.length, "CleanOS targets 1.5-2.5 GB of idle RAM instead of 4-5 GB")!;
+    assert.match(text.slice(from, to), /^Idle RAM after boot\n\(GB\)\n4-5 1\.5-2\.5/);
+    assert.ok(!text.slice(from, to).includes("Install size"));
+  });
+
   it("find the sentence an answer came from", () => {
     const text = "The rent is 900 euros. A late fee of 25 euros is charged. Pets are allowed.";
     const [from, to] = bestSentence(text, 0, text.length, "You pay 25 euros when you are late")!;
@@ -77,6 +84,7 @@ describe("passages", () => {
 describe("source marks", () => {
   it("are cleaned: every way of writing them, and none that does not exist", () => {
     assert.equal(checkMarks("A [1, 3]. B[2][9]. C [12]. D 【4】", 4), "A. [1] [3] B. [2] C. D [4]");
+    assert.equal(checkMarks("Steam needs it, as stated in [2].", 4), "Steam needs it. [2]");
     assert.equal(checkMarks("See the list [draft] and x[0]", 4), "See the list [draft] and x");
   });
 
