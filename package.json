@@ -1,0 +1,39 @@
+{
+  "name": "pagewise",
+  "version": "1.0.0",
+  "description": "Ask your documents questions. Runs on your own computer and shows the page behind every answer.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node server/main.ts",
+    "build": "vite build web",
+    "dev": "vite web",
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test tests/server.test.ts",
+    "test:ui": "node --test tests/ui.test.ts",
+    "measure": "node tests/measure.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/literata": "^6.0.2",
+    "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
+    "node-llama-cpp": "^3.22.5",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
