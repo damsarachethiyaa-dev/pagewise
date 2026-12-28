@@ -126,6 +126,8 @@ function App() {
         if (piece.type === "progress") setWriting((old) => old && { ...old, part: [piece.done, piece.of] });
         if (piece.type === "error") setError(piece.error);
         if (piece.type === "done") {
+          // In the same step, or the question would stand there twice for a moment.
+          setWriting(null);
           setChat((old) => ({ ...old, title: piece.title, messages: [...old.messages, { id: -piece.message.id, role: "person", text: question, sources: [] }, piece.message] }));
           const [first] = order(piece.message.text, piece.message.sources);
           // On a wide screen the page lies beside the answer. On a small one it would cover it.
