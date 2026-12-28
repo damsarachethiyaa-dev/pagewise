@@ -88,6 +88,13 @@ describe("source marks", () => {
     assert.equal(checkMarks("See the list [draft] and x[0]", 4), "See the list [draft] and x");
   });
 
+  it("move behind the words when they come first", () => {
+    assert.equal(checkMarks("[2] The rent is 900 euros.", 4), "The rent is 900 euros. [2]");
+    assert.equal(checkMarks("- [1][3] Dogs need consent.\n- [2] Cats do not.", 4), "- Dogs need consent. [1] [3]\n- Cats do not. [2]");
+    assert.equal(checkMarks("[1] One thing. [2] Another thing.", 4), "One thing. [1] Another thing. [2]");
+    assert.equal(checkMarks("First [1]. Second [2].", 4), "First. [1] Second. [2]");
+  });
+
   it("belong to the sentence before them", () => {
     const text = "The rent is 900 euros. Dogs need consent. The key costs 65 euros.";
     const passage = { id: 1, doc: "d", name: "Lease", page: 1, label: "Page 1", start: 0, end: text.length, text };

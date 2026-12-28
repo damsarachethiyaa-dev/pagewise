@@ -24,7 +24,14 @@ export function checkMarks(text: string, count: number): string {
   return text.replace(/,?\s+(?:as\s+)?(?:stated|mentioned|described|noted|shown|specified|listed)\s+in(?:\s+passage)?(?=\s*[[【]\d)/gi, "").replace(/\s*[[【]((?:\s*\d+\s*[,;]?)+)[\]】]/g, (_, list: string) => {
     const good = [...new Set(list.match(/\d+/g)!.map(Number))].filter((n) => n >= 1 && n <= count);
     return good.map((n) => ` [${n}]`).join("");
-  }).replace(/((?: \[\d+\])+)([.,;:!?])/g, "$2$1").trim();
+  }).replace(/((?: \[\d+\])+)([.,;:!?])/g, "$2$1").split("\n").map(marksLast).join("\n").trim();
+}
+
+/** Sometimes the number comes first: "[2] The rent is 900 euros." It belongs behind the words it is about. */
+function marksLast(line: string): string {
+  const found = line.match(/^(\s*(?:[-*•]\s+)?)\s*(\[\d+\].*)$/);
+  if (!found) return line;
+  return found[1]! + found[2]!.replace(/((?:\[\d+\]\s*)+)([^[]*)/g, (_, marks: string, words: string) => (words.trim() ? `${words.trim()} ${marks.trim()} ` : marks)).trim();
 }
 
 /**
