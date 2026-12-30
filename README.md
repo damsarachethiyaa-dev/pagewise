@@ -17,7 +17,14 @@ The documents in the pictures are invented. The answers are real ones, written b
 - Asks one document, some of them, or all at once
 - No account, no key, no costs
 
-## Try it
+## Download for Windows
+
+1. Download [Pagewise-Windows.zip](https://github.com/damsarachethiyaa-dev/pagewise/releases/latest/download/Pagewise-Windows.zip) and unpack it.
+2. Double-click **Start Pagewise**. The first time it offers to download the two AI models (3.1 GB).
+
+Nothing else has to be installed. There are invented documents to try in the folder. Windows may warn about a file from the internet: **More info → Run anyway**.
+
+## Run it from the code
 
 Needs [Node.js 26](https://nodejs.org), about 4 GB of free space and 8 GB of memory. I use and test it with an RTX 5060 (8 GB). Without a graphics card it falls back to the processor, which I have not tested and which will be slow.
 
